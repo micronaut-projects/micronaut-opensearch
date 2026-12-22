@@ -26,7 +26,7 @@ micronaut-validation = "5.2.1"
 
 awaitility = "4.3.0"
 micronaut-gradle-plugin = "5.1.0"
-managed-opensearch-testcontainers = "4.1.0"
+managed-opensearch-testcontainers = "4.1.1"
 # Managed versions appear in the BOM
 managed-opensearch-java = "3.11.0"
 managed-opensearch-rest-client = "3.9.0"
