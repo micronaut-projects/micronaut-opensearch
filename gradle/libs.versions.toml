@@ -24,7 +24,11 @@ micronaut-aws = "5.1.2"
 micronaut-kotlin = "5.1.0"
 micronaut-validation = "5.2.1"
 
-awaitility = "4.3.0"
+micronaut-scala = "1.0.0-M3"
+# The compiler plugin of Micronaut Scala is published once per Scala version, so this must be a version it supports
+scala = "3.9.0"
+
+awaitility = "4.4.1"
 micronaut-gradle-plugin = "5.1.0"
 managed-opensearch-testcontainers = "4.1.1"
 # Managed versions appear in the BOM
@@ -45,6 +49,8 @@ micronaut-runtime-groovy = { module = "io.micronaut.groovy:micronaut-runtime-gro
 micronaut-kotlin = { module = "io.micronaut.kotlin:micronaut-kotlin-bom", version.ref = "micronaut-kotlin" }
 micronaut-validation = { module = "io.micronaut.validation:micronaut-validation-bom", version.ref = "micronaut-validation" }
 micronaut-test = { module = "io.micronaut.test:micronaut-test-bom", version.ref = "micronaut-test" }
+micronaut-runtime-scala = { module = "io.micronaut.scala:micronaut-runtime-scala", version.ref = "micronaut-scala" }
+scala3-library = { module = "org.scala-lang:scala3-library_3", version.ref = "scala" }
 awssdk-apache-client = { module = 'software.amazon.awssdk:apache-client' }
 awssdk-regions = { module = 'software.amazon.awssdk:regions' }
 awssdk-auth = { module = 'software.amazon.awssdk:auth' }
