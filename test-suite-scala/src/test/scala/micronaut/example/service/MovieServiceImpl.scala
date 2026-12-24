@@ -47,7 +47,7 @@ class MovieServiceImpl(appConfiguration: AppConfiguration, client: OpenSearchCli
         searchResponse.took,
         searchResponse.hits.total.value
       )
-      searchResponse.hits.hits.asScala.headOption.map(_.source)
+      searchResponse.hits.hits.asScala.headOption.flatMap(hit => Option(hit.source))
     catch
       case NonFatal(e) =>
         val errorMessage = s"An exception occurred while searching for title '$title'"

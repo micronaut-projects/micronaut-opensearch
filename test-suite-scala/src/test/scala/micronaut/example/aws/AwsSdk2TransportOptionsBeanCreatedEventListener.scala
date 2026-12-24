@@ -20,3 +20,5 @@ class AwsSdk2TransportOptionsBeanCreatedEventListener
     // Modify the builder here
     builder
 //end::endmethod[]
+//tag::endclazz[]
+//end::endclazz[]
