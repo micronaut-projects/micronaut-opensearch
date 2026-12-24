@@ -26,6 +26,7 @@ include("test-suite-groovy")
 include("test-suite-kotlin")
 include("test-suite-python")
 include("test-suite-scala")
+include("test-suite-typescript")
 include("test-suite-opensearch-container")
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
@@ -37,6 +38,8 @@ configure<io.micronaut.build.MicronautBuildSettingsExtension> {
     importMicronautCatalog("micronaut-kotlin")
     importMicronautCatalog("micronaut-serde")
     importMicronautCatalog("micronaut-validation")
+    // until Micronaut Core 5.4.0 is released
+    requiresDevelopmentVersion("micronaut-core", "claude/typescript-spike-tsc-api")
 }
 
 dependencyResolutionManagement {
