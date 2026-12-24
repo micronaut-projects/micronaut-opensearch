@@ -5,6 +5,10 @@ import { MicronautTest } from "java:io.micronaut.test.extensions.junit5.annotati
 import { Inject } from "java:jakarta.inject";
 import { Assertions, Test } from "java:org.junit.jupiter.api";
 
+interface Health {
+    details: Record<string, { status: string }>;
+}
+
 // The address of the OpenSearch container is supplied by micronaut.example.support.OpenSearchTestConfigurer for the
 // "opensearch" environment
 @Property({ name: "endpoints.health.details-visible", value: "anonymous" })
@@ -18,7 +22,7 @@ export class HealthTest {
 
     @Test
     async healthTest(): Promise<void> {
-        const json = (await this.client.retrieve("/health"))!;
-        Assertions.assertTrue(json.includes("opensearch"));
+        const health: Health = JSON.parse((await this.client.retrieve("/health"))!);
+        Assertions.assertEquals("UP", health.details["opensearchclient"].status);
     }
 }
