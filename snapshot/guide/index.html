@@ -433,6 +433,65 @@ class MovieServiceImpl implements MovieService {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">package micronaut.example.service
+
+import jakarta.inject.Singleton
+import micronaut.example.configuration.AppConfiguration
+import micronaut.example.exception.MovieServiceException
+import org.opensearch.client.opensearch.OpenSearchClient
+import org.opensearch.client.opensearch.core.IndexRequest
+import org.slf4j.LoggerFactory
+
+import scala.jdk.CollectionConverters.*
+import scala.util.control.NonFatal
+
+@Singleton
+class MovieServiceImpl(appConfiguration: AppConfiguration, client: OpenSearchClient) extends MovieService:
+
+  private val log = LoggerFactory.getLogger(classOf[MovieServiceImpl])
+
+  override def saveMovie(movie: Movie): String =
+    try
+      val indexResponse = client.index(createIndexRequest(movie))
+      val id = indexResponse.id
+      log.info("Document for '{}' {} successfully in ES. The id is: {}", movie, indexResponse.result, id)
+      id
+    catch
+      case NonFatal(e) =&gt;
+        val errorMessage = s"An exception occurred while indexing '$movie'"
+        log.error(errorMessage)
+        throw MovieServiceException(errorMessage, e)
+
+  private def createIndexRequest(movie: Movie): IndexRequest[Movie] =
+    IndexRequest.Builder[Movie]()
+      .index(appConfiguration.moviesIndexName)
+      .document(movie)
+      .build()
+
+  override def searchMovies(title: String): Option[Movie] =
+    try
+      val searchResponse = client.search(
+        s =&gt;
+          s.index(appConfiguration.moviesIndexName)
+            .query(q =&gt; q.`match`(m =&gt; m.field("title").query(fq =&gt; fq.stringValue(title)))),
+        classOf[Movie]
+      )
+      log.info(
+        "Searching for '{}' took {} and found {}",
+        title,
+        searchResponse.took,
+        searchResponse.hits.total.value
+      )
+      searchResponse.hits.hits.asScala.headOption.flatMap(hit =&gt; Option(hit.source))
+    catch
+      case NonFatal(e) =&gt;
+        val errorMessage = s"An exception occurred while searching for title '$title'"
+        log.error(errorMessage)
+        throw MovieServiceException(errorMessage, e)</code></pre>
+</div>
+</div>
 </div>
 </div>
 
@@ -596,6 +655,23 @@ class AwsSdk2TransportOptionsBeanCreatedEventListener implements BeanCreatedEven
     }
 
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.context.event.{BeanCreatedEvent, BeanCreatedEventListener}
+import jakarta.inject.Singleton
+import org.opensearch.client.transport.aws.AwsSdk2TransportOptions
+
+@Singleton
+class AwsSdk2TransportOptionsBeanCreatedEventListener
+  extends BeanCreatedEventListener[AwsSdk2TransportOptions.Builder]:
+
+  override def onCreated(event: BeanCreatedEvent[AwsSdk2TransportOptions.Builder]): AwsSdk2TransportOptions.Builder =
+    val builder = event.getBean
+
+    // Modify the builder here
+    builder</code></pre>
 </div>
 </div>
 
