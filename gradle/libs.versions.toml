@@ -26,7 +26,7 @@ micronaut-validation = "5.2.1"
 
 micronaut-scala = "1.0.0-M3"
 # The compiler plugin of Micronaut Scala is published once per Scala version, so this must be a version it supports
-scala = "3.9.0"
+scala = "3.10.1"
 
 awaitility = "4.4.1"
 micronaut-gradle-plugin = "5.1.0"
