@@ -26,14 +26,14 @@ micronaut-validation = "5.2.1"
 
 micronaut-scala = "1.0.0-M6"
 # The compiler plugin of Micronaut Scala is published once per Scala version, so this must be a version it supports
-scala = "3.9.0"
+scala = "3.10.1"
 
 awaitility = "4.4.1"
 micronaut-gradle-plugin = "5.1.0"
 managed-opensearch-testcontainers = "4.1.1"
 # Managed versions appear in the BOM
 managed-opensearch-java = "3.11.1"
-managed-opensearch-rest-client = "3.9.0"
+managed-opensearch-rest-client = "3.10.1"
 
 [libraries]
 managed-opensearch-java = { module = "org.opensearch.client:opensearch-java", version.ref = "managed-opensearch-java" }
